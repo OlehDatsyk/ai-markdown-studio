@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Document History - {{ app_name }}{% endblock %}
+{% block page_title %}Document History{% endblock %}
+
+{% block content %}
+<div class="flex gap-8" style="margin-bottom:20px;">
+  <input class="input" id="search-input" placeholder="Search by title, project, or keyword..." style="max-width:340px;">
+  <select class="input" id="type-filter" style="max-width:220px;">
+    <option value="ALL">All types</option>
+    {% for dt in doc_types %}<option value="{{ dt }}">{{ dt }}</option>{% endfor %}
+  </select>
+</div>
+<div class="doc-list" id="history-list">
+  <div class="empty-state">Loading...</div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}<script src="/static/js/history.js"></script>{% endblock %}

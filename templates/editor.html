@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Editor - {{ app_name }}{% endblock %}
+{% block page_title %}
+  <input id="doc-title" class="input" style="border:none;background:transparent;padding:2px 4px;font-family:var(--font-display);font-size:17px;font-weight:600;width:320px;" value="Untitled Document" />
+{% endblock %}
+{% block topbar_actions %}
+<span class="hint" id="save-status">Not saved</span>
+<select id="doc-type-select" class="input" style="width:190px;padding:7px 10px;font-size:13px;">
+  {% for dt in doc_types %}<option value="{{ dt }}">{{ dt }}</option>{% endfor %}
+</select>
+<button class="btn btn-secondary btn-sm" id="save-btn">Save</button>
+<a class="btn btn-primary btn-sm" id="export-link" href="/export-center">Export</a>
+{% endblock %}
+
+{% block content %}
+<div style="margin:-28px;">
+  <div class="editor-toolbar" id="toolbar">
+    <button class="tb-btn" data-cmd="bold" title="Bold"><b>B</b></button>
+    <button class="tb-btn" data-cmd="italic" title="Italic"><i>I</i></button>
+    <button class="tb-btn" data-cmd="h2" title="Heading">H2</button>
+    <button class="tb-btn" data-cmd="link" title="Link">🔗</button>
+    <button class="tb-btn" data-cmd="code" title="Inline code">&lt;/&gt;</button>
+    <button class="tb-btn" data-cmd="codeblock" title="Code block">{ }</button>
+    <button class="tb-btn" data-cmd="quote" title="Quote">"</button>
+    <button class="tb-btn" data-cmd="ul" title="Bulleted list">•-</button>
+    <button class="tb-btn" data-cmd="ol" title="Numbered list">1.</button>
+    <button class="tb-btn" data-cmd="task" title="Task list">☑</button>
+    <div class="tb-sep"></div>
+    <button class="tb-btn" data-cmd="toc" title="Insert Table of Contents">TOC</button>
+    <button class="tb-btn" data-cmd="table" title="Insert table">▦</button>
+    <div class="tb-sep"></div>
+    <button class="tb-btn" data-cmd="undo" title="Undo (Ctrl+Z)">↶</button>
+    <button class="tb-btn" data-cmd="redo" title="Redo (Ctrl+Y)">↷</button>
+    <div class="tb-sep"></div>
+    <button class="tb-btn" data-cmd="find" title="Find & Replace">🔍</button>
+    <button class="tb-btn" data-cmd="fullscreen" title="Fullscreen">⛶</button>
+  </div>
+
+  <div class="editor-split" id="editor-split">
+    <div class="pane">
+      <div class="pane-header"><span>Markdown Source</span><span id="autosave-indicator" class="hint"></span></div>
+      <textarea id="markdown-input" spellcheck="false" placeholder="# Start writing..."></textarea>
+    </div>
+    <div class="pane">
+      <div class="pane-header"><span>Live Preview</span></div>
+      <div id="preview-pane"></div>
+    </div>
+  </div>
+
+  <div class="editor-statusbar">
+    <span id="word-count">0 words</span>
+    <span id="char-count">0 characters</span>
+    <span id="line-count">1 line</span>
+    <span id="cursor-pos">Ln 1, Col 1</span>
+  </div>
+</div>
+
+<!-- Find & Replace panel -->
+<div id="find-replace" class="card" style="display:none;position:fixed;top:80px;right:24px;width:300px;padding:16px;z-index:200;">
+  <div class="field"><label>Find</label><input class="input" id="find-input"></div>
+  <div class="field"><label>Replace with</label><input class="input" id="replace-input"></div>
+  <div class="flex gap-8">
+    <button class="btn btn-secondary btn-sm" id="find-next-btn">Find next</button>
+    <button class="btn btn-primary btn-sm" id="replace-all-btn">Replace all</button>
+    <button class="btn btn-ghost btn-sm" id="find-close-btn">Close</button>
+  </div>
+</div>
+
+<!-- Table insert modal -->
+<div id="table-modal" class="card" style="display:none;position:fixed;top:80px;right:24px;width:300px;padding:16px;z-index:200;">
+  <div class="field"><label>Columns</label><input class="input" id="table-cols" type="number" min="1" max="10" value="3"></div>
+  <div class="field"><label>Rows</label><input class="input" id="table-rows" type="number" min="1" max="20" value="3"></div>
+  <div class="flex gap-8">
+    <button class="btn btn-primary btn-sm" id="table-insert-btn">Insert table</button>
+    <button class="btn btn-ghost btn-sm" id="table-close-btn">Cancel</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>window.__initialDocId = {% if doc_id %}"{{ doc_id }}"{% else %}null{% endif %};</script>
+<script src="/static/js/editor.js"></script>
+{% endblock %}

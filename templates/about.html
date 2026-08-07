@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}About - {{ app_name }}{% endblock %}
+{% block page_title %}About{% endblock %}
+
+{% block content %}
+<div class="card" style="padding:30px;max-width:760px;">
+  <h2 style="font-size:20px;">{{ app_name }}</h2>
+  <p style="color:var(--text-secondary);">
+    {{ app_name }} is an AI-powered Markdown editor and documentation generator, built to help
+    developers, students, and teams produce professional, GitHub-ready documentation without
+    starting from a blank page.
+  </p>
+
+  <div class="section-title"><h2>Built with</h2></div>
+  <div class="doctype-pill-row">
+    <span class="doctype-pill">FastAPI</span>
+    <span class="doctype-pill">SQLAlchemy</span>
+    <span class="doctype-pill">SQLite</span>
+    <span class="doctype-pill">Jinja2</span>
+    <span class="doctype-pill">Vanilla JS</span>
+    <span class="doctype-pill">OpenAI API</span>
+  </div>
+
+  <div class="section-title"><h2>Version</h2></div>
+  <p class="hint">v{{ app_version }} . MIT Licensed</p>
+
+  <div class="section-title"><h2>Links</h2></div>
+  <p><a href="https://github.com" target="_blank" rel="noopener">GitHub repository -></a></p>
+</div>
+{% endblock %}

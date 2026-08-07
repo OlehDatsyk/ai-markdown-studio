@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Template Library - {{ app_name }}{% endblock %}
+{% block page_title %}Template Library{% endblock %}
+{% block topbar_actions %}
+<button class="btn btn-primary btn-sm" id="new-template-btn">+ New Template</button>
+{% endblock %}
+
+{% block content %}
+<div class="flex gap-8" style="margin-bottom:20px;">
+  <select class="input" id="filter-doc-type" style="max-width:220px;">
+    <option value="ALL">All types</option>
+    {% for dt in doc_types %}<option value="{{ dt }}">{{ dt }}</option>{% endfor %}
+  </select>
+  <input class="input" id="filter-search" placeholder="Search templates..." style="max-width:280px;">
+</div>
+
+<div class="grid grid-3" id="template-grid">
+  <div class="empty-state">Loading...</div>
+</div>
+
+<!-- New template modal -->
+<div id="template-modal" class="card" style="display:none;position:fixed;top:10vh;left:50%;transform:translateX(-50%);width:520px;max-width:92vw;height:fit-content;padding:24px;z-index:200;">
+  <h2 style="font-size:16px;margin-bottom:14px;">New template</h2>
+  <div class="field"><label>Name</label><input class="input" id="tpl-name" placeholder="My starter template"></div>
+  <div class="field"><label>Document type</label>
+    <select class="input" id="tpl-doc-type">{% for dt in doc_types %}<option value="{{ dt }}">{{ dt }}</option>{% endfor %}</select>
+  </div>
+  <div class="field"><label>Description</label><input class="input" id="tpl-description" placeholder="What this template is for"></div>
+  <div class="field"><label>Content</label><textarea class="textarea" id="tpl-content" style="min-height:180px;font-family:var(--font-mono);"></textarea></div>
+  <div class="flex gap-8"><button class="btn btn-primary" id="tpl-save-btn">Save template</button><button class="btn btn-ghost" id="tpl-cancel-btn">Cancel</button></div>
+</div>
+<div id="modal-backdrop" style="display:none;position:fixed;inset:0;background:rgba(20,22,31,0.4);z-index:190;"></div>
+{% endblock %}
+
+{% block extra_scripts %}<script src="/static/js/templates.js"></script>{% endblock %}

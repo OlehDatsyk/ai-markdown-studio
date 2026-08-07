@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Settings - {{ app_name }}{% endblock %}
+{% block page_title %}Settings{% endblock %}
+
+{% block content %}
+<div class="grid grid-2" style="align-items:start;">
+  <div class="card" style="padding:22px;">
+    <h2 style="font-size:15px;margin-bottom:16px;">Appearance</h2>
+    <div class="field">
+      <label>Theme</label>
+      <div class="flex gap-8">
+        <button class="btn btn-secondary btn-sm" id="set-light">☀ Light</button>
+        <button class="btn btn-secondary btn-sm" id="set-dark">🌙 Dark</button>
+      </div>
+      <p class="hint">Applies instantly and for the rest of this session.</p>
+    </div>
+  </div>
+
+  <div class="card" style="padding:22px;">
+    <h2 style="font-size:15px;margin-bottom:16px;">AI Provider</h2>
+    <div id="provider-status" class="hint">Checking status...</div>
+    <p class="hint" style="margin-top:10px;">
+      AI provider keys are configured via environment variables (<code>.env</code>) and cannot be
+      entered here for security - see <code>.env.example</code> and <strong>INSTRUCTION.md</strong>.
+    </p>
+  </div>
+
+  <div class="card" style="padding:22px;">
+    <h2 style="font-size:15px;margin-bottom:16px;">Editor defaults</h2>
+    <div class="field">
+      <label>Default tone for AI generation</label>
+      <select class="input" id="default-tone">
+        <option value="professional">Professional</option>
+        <option value="friendly">Friendly</option>
+        <option value="concise">Concise</option>
+        <option value="playful">Playful</option>
+      </select>
+    </div>
+    <button class="btn btn-primary btn-sm" id="save-settings-btn">Save preferences</button>
+  </div>
+
+  <div class="card" style="padding:22px;">
+    <h2 style="font-size:15px;margin-bottom:16px;">Danger zone</h2>
+    <p class="hint" style="margin-bottom:12px;">Remove every saved document. Templates are kept.</p>
+    <button class="btn btn-danger btn-sm" id="clear-history-btn">Delete all documents</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}<script src="/static/js/settings.js"></script>{% endblock %}

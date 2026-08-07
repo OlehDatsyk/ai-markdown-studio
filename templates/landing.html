@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ app_name }} - AI-Powered Markdown Editor & Documentation Generator</title>
+<meta name="description" content="Write, generate, and export professional Markdown documentation - READMEs, changelogs, architecture docs, and more - with AI assistance.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%237c5cfc%22/><text x=%2250%22 y=%2266%22 font-size=%2250%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22monospace%22>M</text></svg>">
+<link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+
+<nav class="landing-nav">
+  <div class="flex items-center gap-8">
+    <div class="mark" style="width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--violet),#a68bff);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-mono);font-weight:600;">M↓</div>
+    <strong class="font-display">{{ app_name }}</strong>
+  </div>
+  <div class="links">
+    <a href="#features">Features</a>
+    <a href="#doctypes">Document Types</a>
+    <a href="#workflow">Workflow</a>
+    <a href="/about">About</a>
+  </div>
+  <div class="flex items-center gap-8">
+    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg id="theme-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+    </button>
+    <a class="btn btn-ghost btn-sm" href="/dashboard">Sign in</a>
+    <a class="btn btn-primary btn-sm" href="/dashboard">Open Studio -></a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow">✦ AI documentation, GitHub-ready</span>
+    <h1>Turn a blank file into a<br>polished Markdown doc.</h1>
+    <p class="lede">{{ app_name }} writes your README, CHANGELOG, ARCHITECTURE, and a dozen other docs from a few project details - then hands you a full editor to refine, preview, and export them.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/dashboard">Open the Studio -></a>
+      <a class="btn btn-secondary" href="/generator">Generate a README</a>
+    </div>
+    <div class="logos-row">
+      <span>RENDER-READY</span><span>.</span><span>RAILWAY-READY</span><span>.</span><span>FASTAPI</span><span>.</span><span>SQLITE</span><span>.</span><span>OPENAI</span>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hv-bar"><div class="hv-dot"></div><div class="hv-dot"></div><div class="hv-dot"></div></div>
+    <div class="hv-split">
+      <div class="hv-src"><span class="kw"># </span>TaskFlow API
+<span class="amber">&gt; </span>A lightweight task-queue service.
+
+<span class="kw">## </span>Features
+- Priority queues
+- Retry with backoff
+- Webhook callbacks
+
+<span class="kw">## </span>Install
+```bash
+pip install taskflow
+```</div>
+      <div class="hv-out">
+        <span class="tag">✦ AI-GENERATED</span>
+        <h3>TaskFlow API</h3>
+        <p style="color:var(--text-secondary);margin:0 0 10px;">A lightweight task-queue service.</p>
+        <strong style="font-size:12.5px;">Features</strong>
+        <ul><li>Priority queues</li><li>Retry with backoff</li><li>Webhook callbacks</li></ul>
+        <strong style="font-size:12.5px;">Install</strong>
+        <p><code>pip install taskflow</code></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="landing-section tinted" id="features">
+  <div class="inner">
+    <h2>Everything a docs workflow needs, in one tab.</h2>
+    <p class="lede">Not just a text box with an AI button - a complete editor, template library, history, and export pipeline built around Markdown.</p>
+    <div class="grid grid-3">
+      <div class="card feature-card">
+        <div class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+        <h3>Live-preview editor</h3>
+        <p>Split-pane editing with syntax-aware formatting, word/character counts, find & replace, undo/redo, and fullscreen focus mode.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>AI document generation</h3>
+        <p>Describe your project once, generate a README, CHANGELOG, ARCHITECTURE doc, and more - each tailored to its own best-practice structure.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3>Template library</h3>
+        <p>Start from built-in, best-practice templates or save your own for reuse across every future project.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3>GitHub assistant</h3>
+        <p>Generate repo descriptions, topics, badges, and release notes tuned for how GitHub actually renders them.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg></div>
+        <h3>Multi-format export</h3>
+        <p>Ship the same document as Markdown, clean HTML, plain text, or a print-ready PDF.</p>
+      </div>
+      <div class="card feature-card">
+        <div class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg></div>
+        <h3>Searchable history</h3>
+        <p>Every generated and saved document is versioned by project, title, and type - searchable the moment you need it again.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="landing-section" id="doctypes">
+  <h2>One generator, every document your repo needs.</h2>
+  <p class="lede">Each type follows its own GitHub-tested structure - not a generic prompt wearing a different title.</p>
+  <div class="doctype-pill-row">
+    <span class="doctype-pill">README.md</span>
+    <span class="doctype-pill">CHANGELOG.md</span>
+    <span class="doctype-pill">CONTRIBUTING.md</span>
+    <span class="doctype-pill">LICENSE guidance</span>
+    <span class="doctype-pill">CODE_OF_CONDUCT.md</span>
+    <span class="doctype-pill">INSTALL.md</span>
+    <span class="doctype-pill">INSTRUCTION.md</span>
+    <span class="doctype-pill">PROJECT_REVIEW.md</span>
+    <span class="doctype-pill">API_DOCUMENTATION.md</span>
+    <span class="doctype-pill">ARCHITECTURE.md</span>
+    <span class="doctype-pill">DEPLOYMENT_GUIDE.md</span>
+    <span class="doctype-pill">USER_GUIDE.md</span>
+    <span class="doctype-pill">TECHNICAL_DOCUMENTATION.md</span>
+    <span class="doctype-pill">RELEASE_NOTES.md</span>
+  </div>
+</section>
+
+<section class="landing-section tinted" id="workflow">
+  <div class="inner">
+    <h2>From idea to shipped docs in three steps.</h2>
+    <div class="steps">
+      <div class="card step">
+        <span class="num">01</span>
+        <h3>Describe the project</h3>
+        <p style="color:var(--text-secondary);font-size:13.5px;">Name, description, tech stack, and key features - the AI Generator turns that into a first draft.</p>
+      </div>
+      <div class="card step">
+        <span class="num">02</span>
+        <h3>Refine in the editor</h3>
+        <p style="color:var(--text-secondary);font-size:13.5px;">Edit with live preview, insert tables, checklists, and a table of contents with one click.</p>
+      </div>
+      <div class="card step">
+        <span class="num">03</span>
+        <h3>Export and ship</h3>
+        <p style="color:var(--text-secondary);font-size:13.5px;">Download as Markdown, HTML, TXT, or PDF - or copy straight into your repository.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <h2>Your next README is three fields away.</h2>
+  <p>No account walls, no lock-in - your documents live in your own database.</p>
+  <a class="btn btn-primary" href="/dashboard">Open the Studio -></a>
+</section>
+
+<footer class="landing-footer">
+  <span>© {{ app_version }} {{ app_name }}. MIT Licensed. (Was made by Oleh Datsyk)</span>
+  <div class="flex gap-8">
+    <a href="/about">About</a>
+    <a href="/dashboard">Dashboard</a>
+    <a href="https://github.com/OlehDatsyk" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+
+<script src="/static/js/theme.js"></script>
+</body>
+</html>

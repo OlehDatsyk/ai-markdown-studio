@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Export Center - {{ app_name }}{% endblock %}
+{% block page_title %}Export Center{% endblock %}
+
+{% block content %}
+<div class="grid" style="grid-template-columns: 340px 1fr; gap:24px; align-items:start;">
+  <div class="card" style="padding:22px;">
+    <h2 style="font-size:15px;margin-bottom:14px;">Choose a document</h2>
+    <div class="field">
+      <input class="input" id="export-search" placeholder="Search documents...">
+    </div>
+    <div class="doc-list" id="export-doc-list" style="max-height:460px;overflow-y:auto;"></div>
+  </div>
+
+  <div class="card" style="padding:26px;">
+    <div id="export-empty" class="empty-state">
+      <div class="glyph">⬇️</div>
+      <p>Select a document on the left to export it.</p>
+    </div>
+    <div id="export-panel" style="display:none;">
+      <h2 id="export-title" style="font-size:18px;margin-bottom:4px;"></h2>
+      <p class="hint" id="export-meta" style="margin-bottom:20px;"></p>
+      <div class="grid grid-4">
+        <button class="btn btn-secondary" data-fmt="md">⬇ Markdown (.md)</button>
+        <button class="btn btn-secondary" data-fmt="html">⬇ HTML (.html)</button>
+        <button class="btn btn-secondary" data-fmt="txt">⬇ Plain text (.txt)</button>
+        <button class="btn btn-secondary" data-fmt="pdf">⬇ PDF (.pdf)</button>
+      </div>
+      <div class="section-title"><h2>Preview</h2></div>
+      <div id="export-preview" class="card" style="padding:20px;max-height:420px;overflow-y:auto;"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}<script src="/static/js/export.js"></script>{% endblock %}

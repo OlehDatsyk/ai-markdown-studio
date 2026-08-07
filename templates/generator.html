@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}AI Generator - {{ app_name }}{% endblock %}
+{% block page_title %}AI Generator{% endblock %}
+
+{% block content %}
+<div class="grid" style="grid-template-columns: 380px 1fr; gap:24px; align-items:start;">
+  <div class="card" style="padding:22px;">
+    <h2 style="font-size:15px;margin-bottom:16px;">Project details</h2>
+    <div class="field">
+      <label>Document type</label>
+      <select class="input" id="gen-doc-type">
+        {% for dt in doc_types %}{% if dt != 'CUSTOM' %}<option value="{{ dt }}">{{ dt }}</option>{% endif %}{% endfor %}
+        <option value="CUSTOM">CUSTOM</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Project name</label>
+      <input class="input" id="gen-project-name" placeholder="e.g. TaskFlow API">
+    </div>
+    <div class="field">
+      <label>Description</label>
+      <textarea class="textarea" id="gen-description" placeholder="What does this project do?"></textarea>
+    </div>
+    <div class="field">
+      <label>Tech stack <span class="hint">(comma-separated)</span></label>
+      <input class="input" id="gen-tech-stack" placeholder="FastAPI, SQLite, Vanilla JS">
+    </div>
+    <div class="field">
+      <label>Key features <span class="hint">(comma-separated)</span></label>
+      <input class="input" id="gen-features" placeholder="Live preview, AI generation, Export">
+    </div>
+    <div class="field">
+      <label>Tone</label>
+      <select class="input" id="gen-tone">
+        <option value="professional">Professional</option>
+        <option value="friendly">Friendly</option>
+        <option value="concise">Concise</option>
+        <option value="playful">Playful</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Extra instructions <span class="hint">(optional)</span></label>
+      <textarea class="textarea" id="gen-extra" placeholder="Anything else the AI should know"></textarea>
+    </div>
+    <button class="btn btn-primary btn-block" id="generate-btn">✦ Generate document</button>
+    <p class="hint" id="provider-hint" style="margin-top:10px;"></p>
+  </div>
+
+  <div class="card" style="min-height:520px;display:flex;flex-direction:column;">
+    <div class="pane-header">
+      <span>Generated Document</span>
+      <span id="gen-badge"></span>
+    </div>
+    <div id="gen-empty" class="empty-state" style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+      <div class="glyph">✦</div>
+      <p>Fill in the project details and generate your first document.</p>
+    </div>
+    <div id="gen-result" style="display:none;flex:1;flex-direction:column;">
+      <div id="gen-preview" style="flex:1;overflow-y:auto;padding:22px 26px;"></div>
+      <div class="flex gap-8" style="padding:14px 20px;border-top:1px solid var(--border);">
+        <button class="btn btn-secondary btn-sm" id="gen-copy-btn">Copy Markdown</button>
+        <a class="btn btn-primary btn-sm" id="gen-edit-btn" href="#">Open in Editor -></a>
+        <button class="btn btn-ghost btn-sm" id="gen-regenerate-btn">Regenerate</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-title"><h2>GitHub Assistant</h2><span class="sub">Repo descriptions, topics, badges, and release notes</span></div>
+<div class="card" style="padding:22px;">
+  <div class="grid grid-4">
+    <button class="btn btn-secondary" data-task="repo_description">Repo description</button>
+    <button class="btn btn-secondary" data-task="repo_topics">Repo topics</button>
+    <button class="btn btn-secondary" data-task="repo_names">Repo name ideas</button>
+    <button class="btn btn-secondary" data-task="badges">Badges</button>
+    <button class="btn btn-secondary" data-task="profile_readme">Profile README blurb</button>
+    <button class="btn btn-secondary" data-task="release_notes">Release notes</button>
+  </div>
+  <div id="gh-result" class="hint" style="margin-top:16px;white-space:pre-wrap;font-family:var(--font-mono);"></div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}<script src="/static/js/generator.js"></script>{% endblock %}
