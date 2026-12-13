@@ -1,5 +1,9 @@
 # AI Markdown Studio
 
+> **Live demo:** [ai-markdown-studio.onrender.com](https://ai-markdown-studio.onrender.com) · **Repository:** [OlehDatsyk/ai-markdown-studio](https://github.com/OlehDatsyk/ai-markdown-studio)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 > An AI-powered Markdown editor and documentation generator - write, generate, and export professional, GitHub-ready docs in one place.
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg) ![Python](https://img.shields.io/badge/python-3.13-blue.svg) ![FastAPI](https://img.shields.io/badge/backend-FastAPI-009688.svg) ![Status](https://img.shields.io/badge/status-production--ready-brightgreen.svg)
